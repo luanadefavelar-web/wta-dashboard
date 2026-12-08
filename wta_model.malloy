@@ -5,7 +5,7 @@
 given:
   # label="Surface" control=select suggest { query=surface_options dimension=surface }
   SURFACE :: filter<string> is f''
-  # label="Tournament Level" control=multiselect suggest { query=level_options dimension=tourney_level }
+  # label="Tournament Level" control=multiselect suggest { query=level_options dimension=tournament_label }
   TOURNEY_LEVEL :: filter<string> is f''
 
 #" Raw match data with frozen training-period forecasts; use the documented sources below for analysis.
@@ -59,6 +59,17 @@ source: forecasts is match_data include {
   internal: `minutes`, pred_a, pred_b, split
 } extend {
   where: split = 'Test', `minutes` > 0
+  #" Full tournament category name and original code for readable filtering; unknown codes retain their recorded value.
+  dimension: tournament_label is
+    pick 'Grand Slam (G)' when tourney_level = 'G'
+    pick 'Premier Mandatory (PM)' when tourney_level = 'PM'
+    pick 'Premier (P)' when tourney_level = 'P'
+    pick 'International (I)' when tourney_level = 'I'
+    pick 'Finals / Elite Trophy (F)' when tourney_level = 'F'
+    pick 'WTA Finals (W)' when tourney_level = 'W'
+    pick 'Olympics (O)' when tourney_level = 'O'
+    pick 'Fed Cup (D)' when tourney_level = 'D'
+    else tourney_level
   #" Absolute error in minutes from frozen overall-average prediction A.
   internal dimension: abs_error_a is abs(pred_a - `minutes`)
   #" Absolute error in minutes from frozen surface-average prediction B.
@@ -89,6 +100,12 @@ source: forecasts is match_data include {
   #" Share of selected test matches with B absolute error at most 30 minutes; denominator test_n.
   # percent
   measure: within_30_b is count() { where: abs_error_b <= 30 } / nullif(test_n, 0)
+  #" Share of valid 2019 test matches lasting strictly longer than frozen prediction A; ties are not overruns. Denominator test_n; null if empty. This is not the probability of a whole tournament running late.
+  # percent
+  measure: longer_than_pred_a is count() { where: `minutes` > pred_a } / nullif(test_n, 0)
+  #" Share of valid 2019 test matches lasting strictly longer than frozen prediction B; ties are not overruns. Denominator test_n; null if empty. This is not the probability of a whole tournament running late.
+  # percent
+  measure: longer_than_pred_b is count() { where: `minutes` > pred_b } / nullif(test_n, 0)
   #" B MAE minus A MAE in minutes; negative values favor B.
   measure: mae_delta is mae_b - mae_a
   #" B RMSE minus A RMSE in minutes; negative values favor B.
@@ -99,5 +116,5 @@ source: forecasts is match_data include {
 
 #" Surface labels available among valid held-out matches.
 query: surface_options is forecasts -> { group_by: surface }
-#" Tournament level codes available among valid held-out matches.
-query: level_options is forecasts -> { group_by: tourney_level }
+#" Full tournament category names available among valid held-out matches.
+query: level_options is forecasts -> { group_by: tournament_label }

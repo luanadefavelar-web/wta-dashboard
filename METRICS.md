@@ -9,6 +9,7 @@ All forecast metrics evaluate the same selected 2019 matches with recorded minut
 | Which model has lower typical prediction error? | `mae_a`, `mae_b` | Sum of abs(frozen prediction − actual minutes) / `test_n`, separately for A and B. |
 | Which model better avoids larger mistakes? | `rmse_a`, `rmse_b` | Square root of [sum of (frozen prediction − actual minutes)² / `test_n`]. |
 | How often is each prediction within a useful planning tolerance? | `within_30_a`, `within_30_b` | Number with absolute prediction error ≤ 30 minutes / `test_n`. Exactly 30 counts as a hit. |
+| How often do matches exceed their predictions? | `longer_than_pred_a`, `longer_than_pred_b` | Count(actual minutes > frozen prediction) / `test_n`, separately for A and B. Exactly equal durations do not count; empty selections return null. This does not measure tournament lateness. |
 | How much does B change average error versus the baseline? | `mae_delta` | `mae_b − mae_a`; negative favors B. |
 | How does B change within-tolerance performance? | `within_30_delta` | `within_30_b − within_30_a`; a fraction, multiplied by 100 for percentage points. |
 | Historically, how often do matches run over two hours? | `pct_long_matches` | Count(minutes > 120) / count(minutes > 0), within the historical selection. |

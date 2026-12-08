@@ -17,8 +17,8 @@ This dashboard helps tournament organizers decide whether surface-specific avera
 - `scripts/prepare_predictions.py`: reproducible training and frozen predictions (requires Python and DuckDB).
 - `METRICS.md`: six decision questions and exact definitions.
 - `AI_TEST_NOTES.md`, `verification.json`: documented checks, queries and outputs.
-- `FEEDBACK.md`: real feedback protocol and blank response form.
-- `REFLECTION.md`: decision brief and technical reflection draft; feedback section must be completed after two real tests.
+- `FEEDBACK.md`: participant-reported feedback, design changes, and test limitations.
+- `REFLECTION.md`: decision brief and technical reflection including the two returned feedback forms.
 
 ## Run
 
@@ -51,6 +51,6 @@ Original match records: Jeff Sackmann / Tennis Abstract, https://github.com/Jeff
 
 ## Publishing and submission status
 
-The existing repository is https://github.com/luanadefavelar-web/wta-dashboard . The new build is in `docs/`. The existing GitHub Pages site serves from the repository root, so the main dashboard is at `https://luanadefavelar-web.github.io/wta-dashboard/docs/evaluation.html`; the root landing page links to it. This retains the existing hosting configuration. Publication and browser verification are tracked separately; real human feedback is still pending. Publishing uses the connected GitHub API because GitHub CLI authentication is separate from the connected account.
+The existing repository is https://github.com/luanadefavelar-web/wta-dashboard . The new build is in `docs/`. The existing GitHub Pages site serves from the repository root, so the main dashboard is at `https://luanadefavelar-web.github.io/wta-dashboard/docs/evaluation.html`; the root landing page links to it. This retains the existing hosting configuration. Publication and browser verification are tracked separately; participant feedback has been incorporated; a separate incognito-window check remains. Publishing uses the connected GitHub API because GitHub CLI authentication is separate from the connected account.
 
 Canvas needs the repository URL, verified live dashboard URL, `model_before.malloy`, `wta_model.malloy`, and the completed 650–1,000-word Decision Brief & Reflection.

@@ -1,0 +1,145 @@
+[
+  {
+    "name": "underestimation",
+    "question": "How often did matches exceed each prediction?",
+    "malloy": "run: forecasts -> { aggregate: test_n, longer_than_pred_a, longer_than_pred_b, mae_a, mae_b }",
+    "result": {
+      "ok": true,
+      "sql": "SELECT \n   COUNT(1) as \"test_n\",\n   (COUNT(CASE WHEN base.\"minutes\">base.\"pred_a\" THEN 1 END))*1.0/(NULLIF((COUNT(1)),0)) as \"longer_than_pred_a\",\n   (COUNT(CASE WHEN base.\"minutes\">base.\"pred_b\" THEN 1 END))*1.0/(NULLIF((COUNT(1)),0)) as \"longer_than_pred_b\",\n   COALESCE(SUM((ABS(base.\"pred_a\"-base.\"minutes\"))),0)*1.0/(NULLIF((COUNT(1)),0)) as \"mae_a\",\n   COALESCE(SUM((ABS(base.\"pred_b\"-base.\"minutes\"))),0)*1.0/(NULLIF((COUNT(1)),0)) as \"mae_b\"\nFROM 'docs/wta_predictions.parquet' as base\nWHERE (base.\"split\"='Test')\nAND (base.\"minutes\">0)",
+      "rows": [
+        {
+          "test_n": 2589,
+          "longer_than_pred_a": 0.4511394360757049,
+          "longer_than_pred_b": 0.4519119351100811,
+          "mae_a": 25.641668338204404,
+          "mae_b": 25.64102140270146
+        }
+      ],
+      "row_count": 1,
+      "rows_returned": 1,
+      "compile_time_ms": 20,
+      "total_time_ms": 29,
+      "problems": [],
+      "columns": [
+        {
+          "name": "test_n",
+          "type": "number",
+          "subtype": "integer"
+        },
+        {
+          "name": "longer_than_pred_a",
+          "type": "number",
+          "subtype": "decimal",
+          "format": "percent"
+        },
+        {
+          "name": "longer_than_pred_b",
+          "type": "number",
+          "subtype": "decimal",
+          "format": "percent"
+        },
+        {
+          "name": "mae_a",
+          "type": "number",
+          "subtype": "decimal"
+        },
+        {
+          "name": "mae_b",
+          "type": "number",
+          "subtype": "decimal"
+        }
+      ]
+    }
+  },
+  {
+    "name": "empty",
+    "question": "What are underestimation rates for an empty selection?",
+    "malloy": "run: forecasts -> { where: surface = 'UNKNOWN' aggregate: test_n, longer_than_pred_a, longer_than_pred_b }",
+    "result": {
+      "ok": true,
+      "sql": "SELECT \n   COUNT(1) as \"test_n\",\n   (COUNT(CASE WHEN base.\"minutes\">base.\"pred_a\" THEN 1 END))*1.0/(NULLIF((COUNT(1)),0)) as \"longer_than_pred_a\",\n   (COUNT(CASE WHEN base.\"minutes\">base.\"pred_b\" THEN 1 END))*1.0/(NULLIF((COUNT(1)),0)) as \"longer_than_pred_b\"\nFROM 'docs/wta_predictions.parquet' as base\nWHERE (base.\"surface\"='UNKNOWN')\nAND (base.\"split\"='Test')\nAND (base.\"minutes\">0)",
+      "rows": [
+        {
+          "test_n": 0,
+          "longer_than_pred_a": null,
+          "longer_than_pred_b": null
+        }
+      ],
+      "row_count": 1,
+      "rows_returned": 1,
+      "compile_time_ms": 24,
+      "total_time_ms": 31,
+      "problems": [],
+      "columns": [
+        {
+          "name": "test_n",
+          "type": "number",
+          "subtype": "integer"
+        },
+        {
+          "name": "longer_than_pred_a",
+          "type": "number",
+          "subtype": "decimal",
+          "format": "percent"
+        },
+        {
+          "name": "longer_than_pred_b",
+          "type": "number",
+          "subtype": "decimal",
+          "format": "percent"
+        }
+      ]
+    }
+  },
+  {
+    "name": "labels",
+    "question": "Which readable tournament names are available?",
+    "malloy": "run: forecasts -> { group_by: tournament_label aggregate: test_n order_by: tournament_label }",
+    "result": {
+      "ok": true,
+      "sql": "SELECT \n   CASE WHEN (base.\"tourney_level\"='G') THEN 'Grand Slam (G)' WHEN (base.\"tourney_level\"='PM') THEN 'Premier Mandatory (PM)' WHEN (base.\"tourney_level\"='P') THEN 'Premier (P)' WHEN (base.\"tourney_level\"='I') THEN 'International (I)' WHEN (base.\"tourney_level\"='F') THEN 'Finals / Elite Trophy (F)' WHEN (base.\"tourney_level\"='W') THEN 'WTA Finals (W)' WHEN (base.\"tourney_level\"='O') THEN 'Olympics (O)' WHEN (base.\"tourney_level\"='D') THEN 'Fed Cup (D)' ELSE base.\"tourney_level\" END as \"tournament_label\",\n   COUNT(1) as \"test_n\"\nFROM 'docs/wta_predictions.parquet' as base\nWHERE (base.\"split\"='Test')\nAND (base.\"minutes\">0)\nGROUP BY 1\nORDER BY 1 ASC NULLS LAST",
+      "rows": [
+        {
+          "tournament_label": "Fed Cup (D)",
+          "test_n": 199
+        },
+        {
+          "tournament_label": "Finals / Elite Trophy (F)",
+          "test_n": 27
+        },
+        {
+          "tournament_label": "Grand Slam (G)",
+          "test_n": 505
+        },
+        {
+          "tournament_label": "International (I)",
+          "test_n": 980
+        },
+        {
+          "tournament_label": "Premier (P)",
+          "test_n": 568
+        },
+        {
+          "tournament_label": "Premier Mandatory (PM)",
+          "test_n": 310
+        }
+      ],
+      "row_count": 6,
+      "rows_returned": 6,
+      "compile_time_ms": 13,
+      "total_time_ms": 23,
+      "problems": [],
+      "columns": [
+        {
+          "name": "tournament_label",
+          "type": "string"
+        },
+        {
+          "name": "test_n",
+          "type": "number",
+          "subtype": "integer"
+        }
+      ]
+    }
+  }
+]

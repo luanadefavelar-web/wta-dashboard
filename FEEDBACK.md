@@ -1,47 +1,46 @@
-# Two-person feedback test — pending
+# Two-person dashboard feedback and revisions
 
-Use two people who care about tennis scheduling, such as a coach and a teammate with tournament experience. Do not supply or invent answers for them.
+## Source and scope
 
-## Procedure for each person
+Summarized from two completed feedback forms. Public notes use anonymous reviewer labels and broad tennis experience; names, dates, schools and personal relationships are omitted. These are participant-reported responses, not a record of a facilitator observing clicks. Both forms record React as the first version; order was not counterbalanced. The same scheduling task and the five-second recall prompt were included in both forms. There has been no post-revision participant retest.
 
-1. Show the main dashboard for five seconds, then hide it. Ask: “What stood out?” Record the actual answer.
-2. Show the React and Plotly comparison versions. Alternate the order for the second person.
-3. Give this task before they interact: “You are helping plan a tournament. Would you use one average match duration or separate averages for each surface? Which number supports your choice?” Observe without helping.
-4. Ask which version helps them decide, and why; have them point to the screen.
-5. Ask what they first wanted to know, what they expected hovering or clicking to do, which filters they used or ignored, what was confusing, and what was missing.
-6. Let them compare both mouse-over settings: “Difference only” versus “Comparison + sample size.” Ask which is more useful.
-7. Record their responses and observable difficulties. Make a specific change based on the feedback, rebuild, and publish the revision.
+## Reviewer 1 — former collegiate tennis player
 
-## Person 1
+- **Relevance:** Former collegiate tennis player.
+- **Order reported:** React, then Plotly.
+- **Five-second recall:** Understood the dashboard as estimating match duration by surface.
+- **Decision:** Preferred surface-based estimates based on her understanding of court speed, balls and rallies. She did not cite a performance metric supporting that decision. Her intuition should not be presented as evidence that Model B performs better.
+- **Version preference:** Plotly, because the graph was larger.
+- **Difficulty:** Did not understand the question about what she wanted to find first; described graph wording as unfriendly to beginners.
+- **Filters:** Answered yes to whether the filters behaved as expected, without identifying which she used. Do not infer a specific filter sequence.
+- **Hover:** Expected information to appear; preferred “Comparison + sample size” because a difference alone was insufficient. Did not explicitly describe the actual hover result.
+- **Missing information:** Wanted the frequency of matches lasting longer than predicted.
+- **Implemented responses:** Added plain-language metric definitions and direction explanations; retained contextual tooltips; added two underestimation-frequency measures and a prominent main-dashboard section. Kept the larger Plotly comparison view available. Main chart remains React, supported by the second participant's preference.
 
-- Role and relevance to tennis:
-- Date and versions shown (including order):
-- Five-second recall:
-- Model chosen and evidence cited:
-- Preferred version and reason:
-- Point of confusion / observed difficulty:
-- Hover expectation and preferred detail setting:
-- Filters used / ignored:
-- Missing information:
-- Change made in response:
+## Reviewer 2 — recreational tennis player
 
-## Person 2
+- **Relevance:** Recreational tennis player.
+- **Order reported:** React, then Plotly.
+- **Five-second recall:** The two models looked almost the same.
+- **Decision and evidence:** Chose one overall average because both models missed by about 25.64 minutes on average.
+- **Version preference:** React, because the differences were printed beside the bars. A version-preference answer also appeared under the question about what she wanted to find first; it does not establish her first search task.
+- **Difficulty:** Initially did not understand why a negative value was good. Tournament codes were unclear.
+- **Filters:** Tried all three surfaces; did not use tournament level because she did not understand the codes.
+- **Hover/click:** Expected a bar click to select a surface; it did not, so she used the Surface menu. Preferred contextual details because sample size helped her judge the result.
+- **Missing information:** Requested a simple recommendation and reason.
+- **Implemented responses:** Added explicit left/negative and right/positive meanings, spelled out tournament categories in the menu, placed the full-set recommendation above the KPIs, and clarified that users should filter with the Surface menu. Bar-click filtering was not added.
 
-- Role and relevance to tennis:
-- Date and versions shown (including order):
-- Five-second recall:
-- Model chosen and evidence cited:
-- Preferred version and reason:
-- Point of confusion / observed difficulty:
-- Hover expectation and preferred detail setting:
-- Filters used / ignored:
-- Missing information:
-- Change made in response:
+## Revisions and validation
 
-## Completion checklist
+1. Added a readable `tournament_label` dimension and used it consistently in all four evaluation dashboards' filters.
+2. Explained MAE, RMSE and percentage points near the scorecards.
+3. Clarified that bars compare prediction errors, not actual match lengths. Negative means the surface model makes smaller mistakes; positive means the overall-average model makes smaller mistakes.
+4. Kept comparison + sample size as the default mouse-over, as both participants preferred it.
+5. Added `longer_than_pred_a` and `longer_than_pred_b`, using actual minutes strictly greater than the frozen prediction, divided by the selected valid test sample. Ties do not count; empty selections return null.
+6. Added an upfront recommendation based on the full test set, explicitly separated from filtered evidence.
 
-- [ ] Two real participants completed both tests.
-- [ ] Notes reflect actual answers and behavior.
-- [ ] Specific feedback led to a concrete dashboard change.
-- [ ] Reflection updated with roles, preferences and changes.
-- [ ] Revised site rebuilt, pushed, and checked in a private window.
+The underestimation counts independently verify as 1,168/2,589 for A (45.11%) and 1,170/2,589 for B (45.19%). This is match-duration underestimation, not a measured frequency of tournament delays. No schedule buffers, changeover times, or court-assignment policy were modeled.
+
+## Remaining limitations
+
+Both participants started with React, so ordering could influence preferences. Preferences split rather than producing a unanimous winning layer. Feedback was received in forms; unreported behavior and exact task times are unknown. A separate private/incognito-window check and post-revision human retest should not be claimed unless completed.
