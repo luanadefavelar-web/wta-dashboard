@@ -43,4 +43,4 @@ The underestimation counts independently verify as 1,168/2,589 for A (45.11%) an
 
 ## Remaining limitations
 
-Both participants started with React, so ordering could influence preferences. Preferences split rather than producing a unanimous winning layer. Feedback was received in forms; unreported behavior and exact task times are unknown. A separate private/incognito-window check and post-revision human retest should not be claimed unless completed.
+Both participants started with React, so ordering could influence preferences. Preferences split rather than producing a unanimous winning layer. Feedback was received in forms; unreported behavior and exact task times are unknown. The user subsequently confirmed that the dashboard works in a private window. A post-revision participant retest has not been documented.

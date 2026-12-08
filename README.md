@@ -51,6 +51,6 @@ Original match records: Jeff Sackmann / Tennis Abstract, https://github.com/Jeff
 
 ## Publishing and submission status
 
-The existing repository is https://github.com/luanadefavelar-web/wta-dashboard . The new build is in `docs/`. The existing GitHub Pages site serves from the repository root, so the main dashboard is at `https://luanadefavelar-web.github.io/wta-dashboard/docs/evaluation.html`; the root landing page links to it. This retains the existing hosting configuration. Publication and browser verification are tracked separately; participant feedback has been incorporated; a separate incognito-window check remains. Publishing uses the connected GitHub API because GitHub CLI authentication is separate from the connected account.
+The existing repository is https://github.com/luanadefavelar-web/wta-dashboard . The new build is in `docs/`. The existing GitHub Pages site serves from the repository root, so the main dashboard is at `https://luanadefavelar-web.github.io/wta-dashboard/docs/evaluation.html`; the root landing page links to it. This retains the existing hosting configuration. Publication and browser verification are tracked separately; participant feedback has been incorporated, and the user confirmed the live dashboard works in a private window. Publishing uses the connected GitHub API because GitHub CLI authentication is separate from the connected account.
 
 Canvas needs the repository URL, verified live dashboard URL, `model_before.malloy`, `wta_model.malloy`, and the completed 650–1,000-word Decision Brief & Reflection.

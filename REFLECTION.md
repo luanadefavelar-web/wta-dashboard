@@ -43,7 +43,7 @@ All three versions use the same query and menus. I tried difference-only and con
 | Mouse-over | Field-based comparison | Hover/focus explanation | Floating comparison tooltip |
 | Reason to choose | Concise chart specification | Layout and visible-value control | Built-in chart interactions |
 
-I kept React for the main dashboard's scorecards and chart, with Plotly available as an alternative. Linting, bundling and live checks verified the original metrics, both filters, three layers and tooltip settings. The revised page also passed live checks for readable tournament labels and underestimation rates. A separate incognito check remains to be completed.
+I kept React for the main dashboard's scorecards and chart, with Plotly available as an alternative. Linting, bundling and live checks verified the original metrics, both filters, three layers and tooltip settings. The revised page also passed live checks for readable tournament labels and underestimation rates. The dashboard also loaded successfully in a private window.
 
 ### Dashboard Design & A/B Feedback
 

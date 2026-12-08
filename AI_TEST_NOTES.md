@@ -18,9 +18,9 @@ The preserved original model has no predictions, `forecasts` source, or performa
 - Segment results: Grass n=304, MAE A=24.8345/B=24.4198; Hard n=1,578, A=25.9793/B=25.9315; Clay n=707, A=25.2351/B=25.5177.
 - A nonexistent surface yields test_n=0 and null MAE, RMSE, and within-30 share.
 - A consumer query attempting to average raw `minutes` fails; documented measures remain queryable.
-- Lint and static bundling pass. Live browser checks passed for the main metrics, surface selection (Grass n=304), tournament-level selection (Grand Slam n=505), resetting filters, all three chart layers, and both tooltip settings. Responsive layout across device sizes and a separate private-window check remain pending.
+- Lint and static bundling pass. Live browser checks passed for the main metrics, surface selection (Grass n=304), tournament-level selection (Grand Slam n=505), resetting filters, all three chart layers, and both tooltip settings. The user subsequently confirmed that the dashboard works in a private window. Responsive layout across device sizes remains unverified.
 - Predictions remain fixed across filters; both models are compared on the same rows. The same data and measures feed all three visualization layers.
 
-## Live verification to complete after publishing
+## Private-window verification
 
-Open the main dashboard and all three comparison views in a private window. Check the full-set n and metrics, select Grass and verify n=304, change tournament level, exercise both tooltip settings in every layer, and reset filters. Confirm that no external sign-in is required.
+The user was asked to open the live main dashboard in a private window and check chart loading and filters, then confirmed that it works. This confirms the reported main-page check; a separate private-window test of every visualization layer was not documented.

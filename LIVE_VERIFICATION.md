@@ -18,4 +18,6 @@ The deployment for commit `76cba8df2fa12999b7526372365e5bb37248403a` completed s
 
 Live browser checks confirmed the upfront recommendation, metric glossary, plain-language error directions, and underestimation rates of 45.11% for A and 45.19% for B. The renamed Grand Slam (G) menu option selects 505 matches and shows underestimation rates of 39.21% and 40.00%. Removing it restores 2,589 matches. Visual inspection confirmed the revised main layout and chart labels are legible.
 
-Still pending: an explicit private/incognito-window check, multiple viewport sizes, and a post-revision participant retest. Technical verification does not substitute for participant feedback.
+The user confirmed that the live dashboard works in an incognito/private window after being asked to check chart loading and filters. This is user-reported verification; no additional private-session interaction log was collected.
+
+Multiple viewport sizes and a post-revision participant retest have not been documented. Technical verification does not substitute for participant feedback.
