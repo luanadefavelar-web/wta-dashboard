@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@malloydata/malloyyo": "0.2.87",
+    "plotly.js-dist-min": "4.3.1"
+  },
+  "name": "wta-duration-planning",
+  "private": true,
+  "scripts": {
+    "lint": "malloyyo lint",
+    "dev": "malloyyo dashboard dev",
+    "build": "malloyyo dashboard bundle --out docs --title \"WTA Duration Planning\" --no-serve"
+  }
+}

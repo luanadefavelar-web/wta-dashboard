@@ -1,0 +1,18 @@
+##! experimental.givens
+import "../wta_model.malloy"
+
+#" Held-out 2019 forecast metrics for selected surface and tournament level; predictions remain frozen.
+# artifact { title="Compare Views — React" }
+query: scorecard is forecasts -> {
+  where: surface ~ $SURFACE, tourney_level ~ $TOURNEY_LEVEL
+  aggregate: test_n, actual_minutes, prediction_a, prediction_b, mae_a, mae_b,
+    rmse_a, rmse_b, within_30_a, within_30_b, mae_delta, rmse_delta, within_30_delta
+}
+
+#" Mean absolute error difference B minus A by court surface; negative favors B, with both model errors and sample sizes for context.
+query: surface_comparison is forecasts -> {
+  where: surface ~ $SURFACE, tourney_level ~ $TOURNEY_LEVEL
+  group_by: surface
+  aggregate: test_n, mae_a, mae_b, mae_delta, rmse_a, rmse_b, within_30_a, within_30_b
+  order_by: mae_delta asc
+}

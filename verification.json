@@ -1,0 +1,42 @@
+[
+  {
+    "name": "overall",
+    "question": "Which duration prediction has lower average error?",
+    "malloy": "run: forecasts -> { aggregate: test_n, mae_a, mae_b, rmse_a, rmse_b, within_30_a, within_30_b, mae_delta }",
+    "output": [
+      "{\n  \"ok\": true,\n  \"sql\": \"SELECT \\n   COUNT(1) as \\\"test_n\\\",\\n   COALESCE(SUM((ABS(base.\\\"pred_a\\\"-base.\\\"minutes\\\"))),0)*1.0/(NULLIF((COUNT(1)),0)) as \\\"mae_a\\\",\\n   COALESCE(SUM((ABS(base.\\\"pred_b\\\"-base.\\\"minutes\\\"))),0)*1.0/(NULLIF((COUNT(1)),0)) as \\\"mae_b\\\",\\n   SQRT(COALESCE(SUM((((base.\\\"pred_a\\\"-base.\\\"minutes\\\"))*((base.\\\"pred_a\\\"-base.\\\"minutes\\\")))),0)*1.0/(NULLIF((COUNT(1)),0))) as \\\"rmse_a\\\",\\n   SQRT(COALESCE(SUM((((base.\\\"pred_b\\\"-base.\\\"minutes\\\"))*((base.\\\"pred_b\\\"-base.\\\"minutes\\\")))),0)*1.0/(NULLIF((COUNT(1)),0))) as \\\"rmse_b\\\",\\n   (COUNT(CASE WHEN (ABS(base.\\\"pred_a\\\"-base.\\\"minutes\\\"))<=30 THEN 1 END))*1.0/(NULLIF((COUNT(1)),0)) as \\\"within_30_a\\\",\\n   (COUNT(CASE WHEN (ABS(base.\\\"pred_b\\\"-base.\\\"minutes\\\"))<=30 THEN 1 END))*1.0/(NULLIF((COUNT(1)),0)) as \\\"within_30_b\\\",\\n   (COALESCE(SUM((ABS(base.\\\"pred_b\\\"-base.\\\"minutes\\\"))),0)*1.0/(NULLIF((COUNT(1)),0)))-(COALESCE(SUM((ABS(base.\\\"pred_a\\\"-base.\\\"minutes\\\"))),0)*1.0/(NULLIF((COUNT(1)),0))) as \\\"mae_delta\\\"\\nFROM 'docs/wta_predictions.parquet' as base\\nWHERE (base.\\\"split\\\"='Test')\\nAND (base.\\\"minutes\\\">0)\",\n  \"rows\": [\n    {\n      \"test_n\": 2589,\n      \"mae_a\": 25.641668338204404,\n      \"mae_b\": 25.64102140270146,\n      \"rmse_a\": 31.255763278550063,\n      \"rmse_b\": 31.26051958230554,\n      \"within_30_a\": 0.656624179219776,\n      \"within_30_b\": 0.6612591734260332,\n      \"mae_delta\": -0.0006469355029459223\n    }\n  ],\n  \"row_count\": 1,\n  \"rows_returned\": 1,\n  \"compile_time_ms\": 14,\n  \"total_time_ms\": 23,\n  \"problems\": [],\n  \"columns\": [\n    {\n      \"name\": \"test_n\",\n      \"type\": \"number\",\n      \"subtype\": \"integer\"\n    },\n    {\n      \"name\": \"mae_a\",\n      \"type\": \"number\",\n      \"subtype\": \"decimal\"\n    },\n    {\n      \"name\": \"mae_b\",\n      \"type\": \"number\",\n      \"subtype\": \"decimal\"\n    },\n    {\n      \"name\": \"rmse_a\",\n      \"type\": \"number\"\n    },\n    {\n      \"name\": \"rmse_b\",\n      \"type\": \"number\"\n    },\n    {\n      \"name\": \"within_30_a\",\n      \"type\": \"number\",\n      \"subtype\": \"decimal\",\n      \"format\": \"percent\"\n    },\n    {\n      \"name\": \"within_30_b\",\n      \"type\": \"number\",\n      \"subtype\": \"decimal\",\n      \"format\": \"percent\"\n    },\n    {\n      \"name\": \"mae_delta\",\n      \"type\": \"number\",\n      \"subtype\": \"decimal\"\n    }\n  ]\n}"
+    ]
+  },
+  {
+    "name": "coverage",
+    "question": "What share of matches last more than two hours?",
+    "malloy": "run: matches -> { aggregate: match_count, duration_count, long_match_count, pct_long_matches }",
+    "output": [
+      "{\n  \"ok\": true,\n  \"sql\": \"SELECT \\n   COUNT(1) as \\\"match_count\\\",\\n   COUNT(CASE WHEN (base.\\\"minutes\\\">0) THEN 1 END) as \\\"duration_count\\\",\\n   COUNT(CASE WHEN base.\\\"minutes\\\">120 THEN 1 END) as \\\"long_match_count\\\",\\n   (COUNT(CASE WHEN base.\\\"minutes\\\">120 THEN 1 END))*1.0/(NULLIF((COUNT(CASE WHEN (base.\\\"minutes\\\">0) THEN 1 END)),0)) as \\\"pct_long_matches\\\"\\nFROM 'docs/wta_predictions.parquet' as base\",\n  \"rows\": [\n    {\n      \"match_count\": 13935,\n      \"duration_count\": 10978,\n      \"long_match_count\": 2547,\n      \"pct_long_matches\": 0.23200947349243942\n    }\n  ],\n  \"row_count\": 1,\n  \"rows_returned\": 1,\n  \"compile_time_ms\": 13,\n  \"total_time_ms\": 21,\n  \"problems\": [],\n  \"columns\": [\n    {\n      \"name\": \"match_count\",\n      \"type\": \"number\",\n      \"subtype\": \"integer\"\n    },\n    {\n      \"name\": \"duration_count\",\n      \"type\": \"number\",\n      \"subtype\": \"integer\"\n    },\n    {\n      \"name\": \"long_match_count\",\n      \"type\": \"number\",\n      \"subtype\": \"integer\"\n    },\n    {\n      \"name\": \"pct_long_matches\",\n      \"type\": \"number\",\n      \"subtype\": \"decimal\",\n      \"format\": \"percent\"\n    }\n  ]\n}"
+    ]
+  },
+  {
+    "name": "within",
+    "question": "Which model predicts durations within half an hour more often?",
+    "malloy": "run: forecasts -> { aggregate: test_n, within_30_a, within_30_b, within_30_delta }",
+    "output": [
+      "{\n  \"ok\": true,\n  \"sql\": \"SELECT \\n   COUNT(1) as \\\"test_n\\\",\\n   (COUNT(CASE WHEN (ABS(base.\\\"pred_a\\\"-base.\\\"minutes\\\"))<=30 THEN 1 END))*1.0/(NULLIF((COUNT(1)),0)) as \\\"within_30_a\\\",\\n   (COUNT(CASE WHEN (ABS(base.\\\"pred_b\\\"-base.\\\"minutes\\\"))<=30 THEN 1 END))*1.0/(NULLIF((COUNT(1)),0)) as \\\"within_30_b\\\",\\n   ((COUNT(CASE WHEN (ABS(base.\\\"pred_b\\\"-base.\\\"minutes\\\"))<=30 THEN 1 END))*1.0/(NULLIF((COUNT(1)),0)))-((COUNT(CASE WHEN (ABS(base.\\\"pred_a\\\"-base.\\\"minutes\\\"))<=30 THEN 1 END))*1.0/(NULLIF((COUNT(1)),0))) as \\\"within_30_delta\\\"\\nFROM 'docs/wta_predictions.parquet' as base\\nWHERE (base.\\\"split\\\"='Test')\\nAND (base.\\\"minutes\\\">0)\",\n  \"rows\": [\n    {\n      \"test_n\": 2589,\n      \"within_30_a\": 0.656624179219776,\n      \"within_30_b\": 0.6612591734260332,\n      \"within_30_delta\": 0.004634994206257237\n    }\n  ],\n  \"row_count\": 1,\n  \"rows_returned\": 1,\n  \"compile_time_ms\": 14,\n  \"total_time_ms\": 22,\n  \"problems\": [],\n  \"columns\": [\n    {\n      \"name\": \"test_n\",\n      \"type\": \"number\",\n      \"subtype\": \"integer\"\n    },\n    {\n      \"name\": \"within_30_a\",\n      \"type\": \"number\",\n      \"subtype\": \"decimal\",\n      \"format\": \"percent\"\n    },\n    {\n      \"name\": \"within_30_b\",\n      \"type\": \"number\",\n      \"subtype\": \"decimal\",\n      \"format\": \"percent\"\n    },\n    {\n      \"name\": \"within_30_delta\",\n      \"type\": \"number\",\n      \"subtype\": \"decimal\"\n    }\n  ]\n}"
+    ]
+  },
+  {
+    "name": "empty",
+    "question": "What happens when no surface matches?",
+    "malloy": "run: forecasts -> { where: surface = 'UNKNOWN' aggregate: test_n, mae_a, rmse_a, within_30_a }",
+    "output": [
+      "{\n  \"ok\": true,\n  \"sql\": \"SELECT \\n   COUNT(1) as \\\"test_n\\\",\\n   COALESCE(SUM((ABS(base.\\\"pred_a\\\"-base.\\\"minutes\\\"))),0)*1.0/(NULLIF((COUNT(1)),0)) as \\\"mae_a\\\",\\n   SQRT(COALESCE(SUM((((base.\\\"pred_a\\\"-base.\\\"minutes\\\"))*((base.\\\"pred_a\\\"-base.\\\"minutes\\\")))),0)*1.0/(NULLIF((COUNT(1)),0))) as \\\"rmse_a\\\",\\n   (COUNT(CASE WHEN (ABS(base.\\\"pred_a\\\"-base.\\\"minutes\\\"))<=30 THEN 1 END))*1.0/(NULLIF((COUNT(1)),0)) as \\\"within_30_a\\\"\\nFROM 'docs/wta_predictions.parquet' as base\\nWHERE (base.\\\"surface\\\"='UNKNOWN')\\nAND (base.\\\"split\\\"='Test')\\nAND (base.\\\"minutes\\\">0)\",\n  \"rows\": [\n    {\n      \"test_n\": 0,\n      \"mae_a\": null,\n      \"rmse_a\": null,\n      \"within_30_a\": null\n    }\n  ],\n  \"row_count\": 1,\n  \"rows_returned\": 1,\n  \"compile_time_ms\": 15,\n  \"total_time_ms\": 20,\n  \"problems\": [],\n  \"columns\": [\n    {\n      \"name\": \"test_n\",\n      \"type\": \"number\",\n      \"subtype\": \"integer\"\n    },\n    {\n      \"name\": \"mae_a\",\n      \"type\": \"number\",\n      \"subtype\": \"decimal\"\n    },\n    {\n      \"name\": \"rmse_a\",\n      \"type\": \"number\"\n    },\n    {\n      \"name\": \"within_30_a\",\n      \"type\": \"number\",\n      \"subtype\": \"decimal\",\n      \"format\": \"percent\"\n    }\n  ]\n}"
+    ]
+  },
+  {
+    "name": "hidden",
+    "question": "Can downstream queries misuse the raw duration?",
+    "malloy": "run: forecasts -> { aggregate: x is `minutes`.avg() }",
+    "output": [
+      "{\n  \"ok\": false,\n  \"problems\": [\n    {\n      \"severity\": \"error\",\n      \"message\": \"Reference to undefined value minutes\",\n      \"code\": \"aggregate-source-not-found\",\n      \"uri\": \"internal://query/cf899d27-2e1b-47e6-bf8d-b343198cac30\",\n      \"line\": 0,\n      \"column\": 36,\n      \"end_line\": 0,\n      \"end_column\": 51\n    }\n  ]\n}"
+    ]
+  }
+]

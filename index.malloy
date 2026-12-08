@@ -1,0 +1,4 @@
+##" WTA match duration planning: historical coverage and held-out evaluation of overall-average versus surface-average predictions.
+## dataset { title="WTA Duration Planning" }
+import { matches, forecasts } from './wta_model.malloy'
+export { matches, forecasts }

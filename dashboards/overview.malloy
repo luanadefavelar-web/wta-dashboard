@@ -1,0 +1,8 @@
+import "../wta_model.malloy"
+#" Historical duration coverage; the forecasts are evaluated separately on 2019.
+# artifact { title="Historical Data Coverage" }
+query: overview is matches -> {
+  group_by: match_year_num
+  aggregate: match_count, duration_count, duration_coverage, avg_minutes, pct_long_matches
+  order_by: match_year_num asc
+}

@@ -1,0 +1,4 @@
+node_modules/
+__pycache__/
+*.log
+wta_matches_2015_2019.parquet

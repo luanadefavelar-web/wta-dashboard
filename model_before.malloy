@@ -1,0 +1,134 @@
+##! experimental.givens
+
+given:
+  # label="Surface" control=select suggest { query=surface_suggest dimension=surface }
+  SURFACE :: filter<string> is f''
+
+  # label="Tournament Level" control=multiselect suggest { query=tourney_level_suggest dimension=tourney_level }
+  TOURNEY_LEVEL :: filter<string> is f''
+
+  # label="Year" range_min=2015 range_max=2019 suggest { query=year_suggest dimension=match_year_num }
+  YEAR_RANGE :: filter<number> is f''
+
+#" WTA singles matches from 2015–2019 with reusable dimensions, measures, and views.
+source: matches is duckdb.table(
+  'https://huggingface.co/datasets/luavelarr5/wta-matches-2015-2019/resolve/main/wta_matches_2015_2019.parquet'
+) extend {
+  rename:
+    winner_aces is w_ace
+    loser_aces is l_ace
+
+  dimension:
+    #" Year the tournament started, which may differ from the actual match date.
+    # label="Year"
+    match_year is tourney_date.year
+
+    #" Numeric calendar year the tournament started (for year range filtering).
+    match_year_num is year(tourney_date)
+
+    #" True when the recorded duration is positive.
+    is_valid_duration is `minutes` > 0
+
+    #" True when the recorded duration exceeds 120 minutes.
+    is_long_match is `minutes` > 120
+
+    #" Duration categories based on recorded minutes.
+    # label="Duration Category"
+    duration_category is
+      pick 'Missing or invalid' when `minutes` is null
+      pick 'Missing or invalid' when `minutes` <= 0
+      pick 'Up to 90 minutes' when `minutes` <= 90
+      pick '91–120 minutes' when `minutes` <= 120
+      else 'Over 120 minutes'
+
+  measure:
+    #" Number of recorded matches.
+    # label="Matches"
+    match_count is count()
+
+    #" Number of matches with positive recorded minutes.
+    duration_count is count() { where: is_valid_duration }
+
+    #" Average positive recorded duration in minutes.
+    avg_minutes is `minutes`.avg() { where: is_valid_duration }
+
+    #" Number of matches lasting more than 120 minutes.
+    long_match_count is count() { where: is_long_match }
+
+    #" Share lasting over 120 minutes among matches with usable durations.
+    # percent
+    pct_long_matches is long_match_count / duration_count
+
+  # bar_chart
+  view: by_surface is {
+    group_by: surface
+    aggregate: match_count
+    order_by: match_count desc
+  }
+
+  # line_chart
+  view: by_year is {
+    group_by: match_year
+    aggregate: match_count
+    order_by: match_year asc
+  }
+
+  # bar_chart
+  view: by_duration is {
+    group_by: duration_category
+    aggregate: match_count
+    order_by: match_count desc
+  }
+
+  # bar_chart
+  view: top_winners is {
+    group_by:
+      # label="Player"
+      winner_name
+    aggregate: match_count
+    order_by:
+      match_count desc
+      winner_name asc
+    limit: 10
+  }
+
+  # dashboard
+  view: overview is {
+    aggregate:
+      match_count
+      duration_count
+      avg_minutes
+      pct_long_matches
+    nest:
+      by_year
+      by_duration
+      top_winners
+  }
+}
+
+query: surface_suggest is matches -> {
+  where:
+    tourney_level ~ $TOURNEY_LEVEL,
+    match_year_num ~ $YEAR_RANGE
+  group_by: surface
+  aggregate: match_count
+  order_by: match_count desc
+}
+
+query: tourney_level_suggest is matches -> {
+  where:
+    surface ~ $SURFACE,
+    match_year_num ~ $YEAR_RANGE
+  group_by: tourney_level
+  aggregate: match_count
+  order_by: match_count desc
+}
+
+query: year_suggest is matches -> {
+  where:
+    surface ~ $SURFACE,
+    tourney_level ~ $TOURNEY_LEVEL
+  group_by: match_year_num
+  aggregate: match_count
+  order_by: match_year_num asc
+}
