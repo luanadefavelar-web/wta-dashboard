@@ -1,6 +1,6 @@
 # Decision Brief & Reflection — Draft
 
-**Status: The analytical and implementation sections below are drafted from verified calculations. Human feedback, feedback-driven revisions, and live-site verification remain pending. Complete those sections before submitting.**
+**Status: The analytical and implementation sections below are drafted from verified calculations. Human feedback, feedback-driven revisions, and an explicit private-window check remain pending; the live dashboard has passed browser checks. Complete those sections before submitting.**
 
 ## Part 1: Executive Decision Brief
 
@@ -45,7 +45,7 @@ All three versions use the same query and filters. Each supports a compact toolt
 | Mouse-over design | Field-based tooltip | Hover/focus explanation below chart | Formatted comparison tooltip |
 | Reason to choose | Consistent standard charts | Control over layout and keyboard detail | Built-in chart interactions |
 
-The main dashboard provisionally uses React for its KPI cards and comparison chart. Successful linting and bundling verify compilation; visual browser verification remains pending because the preview connection was unavailable.
+The main dashboard provisionally uses React for its KPI cards and comparison chart. Linting and bundling passed. Live browser checks verified the metrics, both filters, all three chart layers, and both tooltip settings. A separate private-window check remains pending.
 
 ### Dashboard Design & A/B Feedback
 
